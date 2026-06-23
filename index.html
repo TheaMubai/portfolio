@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Touch Sothea — Mobile App Developer</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0A0F1E;
+      --surface: #111827;
+      --card: #161E2E;
+      --border: #1E2D45;
+      --accent: #00D4FF;
+      --accent2: #7C5CFC;
+      --accent3: #00FFB3;
+      --text: #E8EDF5;
+      --muted: #6B7FA3;
+      --display: 'Space Mono', monospace;
+      --body: 'Space Grotesk', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5%;
+      background: rgba(10, 15, 30, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 5% 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1100px;
+      margin: auto;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--display);
+      font-size: 0.8rem;
+      color: var(--accent3);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero-name {
+      font-family: var(--display);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-name span {
+      color: var(--accent);
+    }
+
+    .hero-role {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-bio {
+      color: #8FA3C8;
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 0.8rem 1.8rem;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.85;
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 0.8rem 1.8rem;
+      border-radius: 6px;
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: border-color 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* hero visual */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .phone-mockup {
+      width: 180px;
+      height: 360px;
+      border: 2.5px solid var(--accent);
+      border-radius: 28px;
+      background: var(--card);
+      position: relative;
+      box-shadow: 0 0 60px rgba(0, 212, 255, 0.15), 0 0 120px rgba(124, 92, 252, 0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem 0.8rem;
+    }
+
+    .phone-notch {
+      width: 60px;
+      height: 10px;
+      background: var(--bg);
+      border-radius: 0 0 8px 8px;
+      margin-bottom: 1rem;
+    }
+
+    .phone-screen-content {
+      width: 100%;
+    }
+
+    .phone-bar {
+      height: 6px;
+      border-radius: 3px;
+      margin-bottom: 6px;
+    }
+
+    .phone-bar.accent {
+      background: var(--accent);
+      width: 70%;
+    }
+
+    .phone-bar.accent2 {
+      background: var(--accent2);
+      width: 50%;
+    }
+
+    .phone-bar.muted {
+      background: var(--border);
+      width: 90%;
+    }
+
+    .phone-card {
+      background: var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      margin-top: 10px;
+    }
+
+    .phone-card-line {
+      height: 5px;
+      border-radius: 2px;
+      background: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .phone-card-line.short {
+      width: 55%;
+    }
+
+    .orbit {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      animation: spin 12s linear infinite;
+    }
+
+    .orbit-1 {
+      width: 280px;
+      height: 280px;
+    }
+
+    .orbit-2 {
+      width: 360px;
+      height: 360px;
+      animation-duration: 18s;
+      animation-direction: reverse;
+      border-color: rgba(124, 92, 252, 0.15);
+    }
+
+    .orbit-dot {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+
+    .dot-cyan {
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .dot-purple {
+      background: var(--accent2);
+      box-shadow: 0 0 10px var(--accent2);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* bg glow */
+    .glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-1 {
+      width: 400px;
+      height: 400px;
+      background: rgba(0, 212, 255, 0.05);
+      top: 10%;
+      right: 5%;
+    }
+
+    .glow-2 {
+      width: 300px;
+      height: 300px;
+      background: rgba(124, 92, 252, 0.07);
+      bottom: 10%;
+      left: 5%;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 6rem 5%;
+      position: relative;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-label {
+      font-family: var(--display);
+      font-size: 0.75rem;
+      color: var(--accent3);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 3rem;
+    }
+
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── SKILLS ── */
+    #skills {
+      background: var(--surface);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .skill-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .skill-name {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .skill-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .skill-bar-wrap {
+      margin-top: 0.8rem;
+      background: var(--border);
+      border-radius: 4px;
+      height: 4px;
+    }
+
+    .skill-bar {
+      height: 4px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .exp-period {
+      font-family: var(--display);
+      font-size: 0.8rem;
+      color: var(--accent);
+      padding-top: 0.3rem;
+    }
+
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .exp-company {
+      font-size: 0.8rem;
+      color: var(--accent3);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-role {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .exp-bullets li {
+      font-size: 0.9rem;
+      color: #8FA3C8;
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .exp-bullets li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.75rem;
+      top: 0.1rem;
+    }
+
+    .exp-tag {
+      display: inline-block;
+      background: rgba(0, 212, 255, 0.08);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      color: var(--accent);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-top: 0.5rem;
+      margin-right: 0.3rem;
+    }
+
+    /* ── EDUCATION ── */
+    #education {
+      background: var(--surface);
+    }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+
+    .edu-card:hover {
+      border-color: var(--accent2);
+    }
+
+    .edu-type {
+      font-size: 0.75rem;
+      color: var(--accent3);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .edu-degree {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-school {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .edu-year {
+      font-family: var(--display);
+      color: var(--accent);
+      font-size: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.8rem;
+      transition: border-color 0.25s, transform 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent2);
+      transform: translateY(-4px);
+    }
+
+    .project-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .project-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-desc {
+      font-size: 0.875rem;
+      color: #8FA3C8;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      background: rgba(124, 92, 252, 0.1);
+      border: 1px solid rgba(124, 92, 252, 0.25);
+      color: #A78BFA;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .project-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .project-btn:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+
+    .project-btn.apk {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .project-btn.figma {
+      background: rgba(124, 92, 252, 0.15);
+      border: 1px solid rgba(124, 92, 252, 0.4);
+      color: #A78BFA;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--surface);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+    }
+
+    .contact-item-icon {
+      font-size: 1.3rem;
+    }
+
+    .contact-item-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .contact-item-value {
+      font-weight: 500;
+      font-size: 0.9rem;
+      word-break: break-all;
+    }
+
+    .contact-refs h3 {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.2rem;
+    }
+
+    .ref-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .ref-name {
+      font-weight: 700;
+    }
+
+    .ref-role {
+      font-size: 0.8rem;
+      color: var(--accent3);
+    }
+
+    .ref-phone {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 5%;
+      border-top: 1px solid var(--border);
+      font-family: var(--display);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      .exp-item {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbit {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">TS_DEV</span>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="hero-grid" style="position:relative;z-index:1;">
+      <div>
+
+        <h1 class="hero-name">Touch<br><span>Sothea</span></h1>
+        <p class="hero-role">Mobile App Developer · Flutter & Dart</p>
+        <p class="hero-bio">Computer Science student at RUPP who loves building mobile apps that solve real problems.
+          Skilled in Flutter, Java, C/C++, and C#, with hands-on IT support experience at a logistics company.</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn-primary">View Projects</a>
+          <a href="#contact" class="btn-outline">Get in Touch</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="orbit orbit-2" style="position:absolute;">
+          <div class="orbit-dot dot-purple" style="top:-4px;left:calc(50% - 4px);"></div>
+        </div>
+        <div class="orbit orbit-1" style="position:absolute;">
+          <div class="orbit-dot dot-cyan" style="top:-4px;left:calc(50% - 4px);"></div>
+        </div>
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <div class="phone-screen-content">
+            <div class="phone-bar accent"></div>
+            <div class="phone-bar muted"></div>
+            <div class="phone-bar accent2"></div>
+            <div class="phone-bar muted short" style="width:40%;"></div>
+            <div class="phone-card">
+              <div class="phone-card-line"></div>
+              <div class="phone-card-line short"></div>
+            </div>
+            <div class="phone-card" style="margin-top:6px;">
+              <div class="phone-card-line"></div>
+              <div class="phone-card-line short"></div>
+            </div>
+            <div style="display:flex;gap:6px;margin-top:10px;">
+              <div
+                style="flex:1;height:50px;background:rgba(0,212,255,0.15);border-radius:6px;border:1px solid rgba(0,212,255,0.3);">
+              </div>
+              <div
+                style="flex:1;height:50px;background:rgba(124,92,252,0.15);border-radius:6px;border:1px solid rgba(124,92,252,0.3);">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-inner">
+
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">📱</div>
+          <div class="skill-name">Flutter & Dart</div>
+          <div class="skill-desc">Cross-platform mobile app development for Android & iOS</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" style="width:80%;"></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">☕</div>
+          <div class="skill-name">Java Programming</div>
+          <div class="skill-desc">Object-oriented development and Android foundations</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" style="width:72%;"></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">⚙️</div>
+          <div class="skill-name">C / C++</div>
+          <div class="skill-desc">Systems programming and algorithmic problem-solving</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" style="width:70%;"></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🪟</div>
+          <div class="skill-name">C# Programming</div>
+          <div class="skill-desc">Application development with .NET ecosystem</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" style="width:65%;"></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🗄️</div>
+          <div class="skill-name">Database & REST API</div>
+          <div class="skill-desc">Data modeling and integration with RESTful services</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" style="width:68%;"></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🔀</div>
+          <div class="skill-name">Git / GitHub / GitLab</div>
+          <div class="skill-desc">Version control and collaborative code management</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" style="width:75%;"></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🎨</div>
+          <div class="skill-name">Figma</div>
+          <div class="skill-desc">UI/UX design, wireframing, and prototyping for mobile apps</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" style="width:45%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-inner">
+      <h2 class="section-title">Experience</h2>
+      <div class="exp-timeline">
+
+        <div class="exp-item">
+          <div class="exp-period">2026 – Present</div>
+          <div class="exp-card">
+            <div class="exp-company">Virak Buntham Logistic</div>
+            <div class="exp-role">IT Support — HQ (Supporting System)</div>
+            <ul class="exp-bullets">
+              <li>Diagnose and fix system issues for branch staff and agency partners</li>
+              <li>Provide user support and training on internal systems</li>
+              <li>Collaborate with the IT team to resolve technical problems</li>
+              <li>Monitor system health and uptime across departments</li>
+              <li>Maintain brand consistency across marketing channels and materials</li>
+            </ul>
+            <div>
+              <span class="exp-tag">IT Support</span>
+              <span class="exp-tag">System Monitoring</span>
+              <span class="exp-tag">Troubleshooting</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-period">Feb – Jun 2025</div>
+          <div class="exp-card">
+            <div class="exp-company">Virak Buntham Logistic</div>
+            <div class="exp-role">Customer Service — Branch</div>
+            <ul class="exp-bullets">
+              <li>Assisted customers at the service counter with package queries</li>
+              <li>Processed payments and issued receipts accurately</li>
+              <li>Handled inbound and outbound calls to notify customers of arrivals</li>
+              <li>Managed packages and coordinated with branch operations</li>
+            </ul>
+            <div>
+              <span class="exp-tag">Customer Service</span>
+              <span class="exp-tag">Operations</span>
+              <span class="exp-tag">Communication</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-inner">
+      <h2 class="section-title">Education</h2>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-type">🎓 Degree</div>
+          <div class="edu-degree">Bachelor of Computer Science</div>
+          <div class="edu-school">Royal University of Phnom Penh</div>
+          <div class="edu-year">2023 – 2026</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-type">🏫 High School</div>
+          <div class="edu-degree">High School Education</div>
+          <div class="edu-school">Hun Sen Muoy Mithona High School</div>
+          <div class="edu-year">2020 – 2023</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-type">📘 Short Course</div>
+          <div class="edu-degree">C/C++ Programming</div>
+          <div class="edu-school">Ant Technology Training Center</div>
+          <div class="edu-year">Jan 2023 – Jul 2023</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-type">📗 Short Course</div>
+          <div class="edu-degree">Java · Flutter · Dart</div>
+          <div class="edu-school">ETEC Center</div>
+          <div class="edu-year">Sep 2023 – Sep 2024</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-inner">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+        <div class="project-card">
+          <div class="project-icon">📝</div>
+          <div class="project-title">Todo & Notes App</div>
+          <div class="project-desc">A personal note-keeping mobile app to securely store everything you need to remember
+            — emails, passwords, names, dates, and more. Built with Flutter and connected to a REST API for reliable
+            data storage.</div>
+          <div class="project-tags">
+            <span class="tag">Flutter</span>
+            <span class="tag">Dart</span>
+            <span class="tag">REST API</span>
+          </div>
+          <div class="project-links">
+            <a href="https://drive.google.com/file/d/1klUaie8XR5nmiwN2KaOfCvRpeXuW0Tcb/view?usp=drive_link"
+              target="_blank" class="project-btn apk">⬇ Download APK</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon">💰</div>
+          <div class="project-title">Personal Finance Tracker</div>
+          <div class="project-desc">A mobile app to track income and expenses with spending analytics. Helps users
+            understand their financial habits through clear summaries and visual breakdowns of where their money goes.
+          </div>
+          <div class="project-tags">
+            <span class="tag">Flutter</span>
+            <span class="tag">Dart</span>
+            <span class="tag">REST API</span>
+          </div>
+          <div class="project-links">
+            <a href="https://drive.google.com/file/d/1jioFtE67qsxtjXaQy1jJDke4eY8Rj-K3/view?usp=drive_link"
+              target="_blank" class="project-btn apk">⬇ Download APK</a>
+            <a href="https://www.figma.com/proto/trgiskMSe9rIvPliHMZQmx/UI-APP-Track?node-id=2-7&p=f&t=7fSGqFCdt9XJFZgs-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A7&show-proto-sidebar=1"
+              target="_blank" class="project-btn figma">🎨 View Figma</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-item-icon">📧</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">sotheatouch999@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📱</div>
+            <div>
+              <div class="contact-item-label">Phone / Mobile</div>
+              <div class="contact-item-value">0965 270 589</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Location</div>
+              <div class="contact-item-value">Prek Toal, Boeng Tumpun, Mean Chey, Phnom Penh</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🌐</div>
+            <div>
+              <div class="contact-item-label">Languages</div>
+              <div class="contact-item-value">Khmer (Native) · English (Intermediate)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-refs">
+          <h3>References</h3>
+          <div class="ref-card">
+            <div class="ref-name">Srun Ratha</div>
+            <div class="ref-role">Mobile App Developer</div>
+            <div class="ref-phone">📧 rathasrun@gmail.com</div>
+            <div class="ref-phone">📞 087556095</div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-name">Ly SreyOun</div>
+            <div class="ref-role">VET Branch Manager</div>
+            <div class="ref-phone">📞 016 830 276</div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-name">Heng Ratanak</div>
+            <div class="ref-role">VET IT Deputy Head</div>
+            <div class="ref-phone">📞 010 828 298</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Designed & built by <span>Touch Sothea</span> · 2026 · Phnom Penh, Cambodia</p>
+  </footer>
+
+</body>
+
+</html>
